@@ -140,6 +140,19 @@ Calculates the z-score of every value: its distance to the mean, in standard dev
 getZScores([2, 4, 4, 4, 5, 5, 7, 9]); // [-1.5, -0.5, -0.5, -0.5, 0, 0, 1, 2]
 ```
 
+---
+
+### `getPercentile(values: number[], percentile: number): number`
+
+Calculates a percentile, from 0 (minimum) to 100 (maximum), with **linear interpolation between the closest ranks**: the position in the n sorted values is `percentile / 100 * (n - 1)`, counted from 0. It is the default method of NumPy, R (type 7) and Excel (`PERCENTILE.INC`). Percentile 50 is the median.
+
+**Throws:** `Error` if the array is empty, `TypeError` if it contains NaN or Infinity, `RangeError` if the percentile is not between 0 and 100
+
+```typescript
+getPercentile([15, 20, 35, 40, 50], 25); // 20
+getPercentile([15, 20, 35, 40, 50], 90); // 46
+```
+
 ## Features
 
 - ✅ **Immutable operations** - Never modifies input arrays
