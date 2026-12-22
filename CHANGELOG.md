@@ -1,3 +1,21 @@
+# [2.0.0](https://github.com/maxgfr/gaussian-helper/compare/v1.2.0...v2.0.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* keep normal densities and quantiles finite and refuse what is not a number ([4716501](https://github.com/maxgfr/gaussian-helper/commit/471650124a711c96cf91e77fd5b4dab653ecca6e))
+* keep the mean exact next to very large, very small and identical values ([ee3e52a](https://github.com/maxgfr/gaussian-helper/commit/ee3e52acaaf6258b3a11f2242f5f8bb0c3a6e2d9))
+
+
+### Continuous Integration
+
+* read a ! after the commit type as a breaking change ([6415845](https://github.com/maxgfr/gaussian-helper/commit/6415845b3e7ff2fb23de64b298726ea1de14435d))
+
+
+### BREAKING CHANGES
+
+* was not released at all.
+
 # [1.2.0](https://github.com/maxgfr/gaussian-helper/compare/v1.1.2...v1.2.0) (2026-12-22)
 
 
