@@ -151,7 +151,7 @@ import {
   getMean,
   getMedian,
   getStandardDeviation,
-  StandardDeviationOptions
+  type StandardDeviationOptions
 } from 'gaussian-helper';
 
 const data: number[] = [1, 2, 3, 4, 5];
