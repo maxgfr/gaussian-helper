@@ -153,6 +153,27 @@ getPercentile([15, 20, 35, 40, 50], 25); // 20
 getPercentile([15, 20, 35, 40, 50], 90); // 46
 ```
 
+---
+
+### Normal distribution
+
+- `getNormalPdf(x, mean = 0, standardDeviation = 1)` - Density at `x`
+- `getNormalCdf(x, mean = 0, standardDeviation = 1)` - Probability of a value lower than or equal to `x`
+- `getNormalQuantile(probability, mean = 0, standardDeviation = 1)` - Inverse of the CDF: the value that is not exceeded with this probability (`-Infinity` for 0, `Infinity` for 1)
+
+**Throws:** `TypeError` if `x` is NaN or the mean is not finite, `RangeError` if the standard deviation is not positive and finite or the probability is not between 0 and 1
+
+```typescript
+import { getNormalPdf, getNormalCdf, getNormalQuantile } from 'gaussian-helper';
+
+// IQ scores: mean 100, standard deviation 15
+getNormalPdf(100, 100, 15).toFixed(4); // '0.0266'
+getNormalCdf(130, 100, 15).toFixed(4); // '0.9772': 97.72% of people score 130 or less
+getNormalQuantile(0.9, 100, 15).toFixed(1); // '119.2': 90% of people score less
+```
+
+**Accuracy** (standard distribution, checked against 50-digit values): the relative error is below 1e-15 for the PDF and the quantile, and 1e-14 for the CDF, including the lower tail down to about 1e-300. `1 - getNormalCdf(x)` loses this precision when it is close to 0: use the symmetry of the distribution instead, `getNormalCdf(2 * mean - x, mean, standardDeviation)`.
+
 ## Features
 
 - ✅ **Immutable operations** - Never modifies input arrays
