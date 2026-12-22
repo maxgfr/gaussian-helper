@@ -1,23 +1,23 @@
-# [1.2.0](https://github.com/[secure]/[secure]-helper/compare/v1.1.2...v1.2.0) (2026-12-22)
+# [1.2.0](https://github.com/maxgfr/gaussian-helper/compare/v1.1.2...v1.2.0) (2026-12-22)
 
 
 ### Bug Fixes
 
-* keep the standard deviation accurate for large values with a small spread ([d6e8e21](https://github.com/[secure]/[secure]-helper/commit/d6e8e21ee6c64c0c1be060a8e472246948223c33))
+* keep the standard deviation accurate for large values with a small spread ([d6e8e21](https://github.com/maxgfr/gaussian-helper/commit/d6e8e21ee6c64c0c1be060a8e472246948223c33))
 
 
 ### Features
 
-* add percentiles ([7cff2ab](https://github.com/[secure]/[secure]-helper/commit/7cff2ab77071522f993ad3e3e45d8f30c4a1fcc7))
-* add the normal density, distribution and quantile functions ([0aebf8e](https://github.com/[secure]/[secure]-helper/commit/0aebf8edb57fb7b6d2b63e924eae4d4a3994d995))
-* add the variance and z-scores ([acce9d6](https://github.com/[secure]/[secure]-helper/commit/acce9d6cad1ec4905eeb5e13f63fd552eb4537e8))
+* add percentiles ([7cff2ab](https://github.com/maxgfr/gaussian-helper/commit/7cff2ab77071522f993ad3e3e45d8f30c4a1fcc7))
+* add the normal density, distribution and quantile functions ([0aebf8e](https://github.com/maxgfr/gaussian-helper/commit/0aebf8edb57fb7b6d2b63e924eae4d4a3994d995))
+* add the variance and z-scores ([acce9d6](https://github.com/maxgfr/gaussian-helper/commit/acce9d6cad1ec4905eeb5e13f63fd552eb4537e8))
 
-## [1.1.2](https://github.com/[secure]/[secure]-helper/compare/v1.1.1...v1.1.2) (2026-12-22)
+## [1.1.2](https://github.com/maxgfr/gaussian-helper/compare/v1.1.1...v1.1.2) (2026-12-22)
 
 
 ### Bug Fixes
 
-* handle extreme, identical and missing values as documented ([c500970](https://github.com/[secure]/[secure]-helper/commit/c500970441c1cc543214c43602292fffe9079af1))
+* handle extreme, identical and missing values as documented ([c500970](https://github.com/maxgfr/gaussian-helper/commit/c500970441c1cc543214c43602292fffe9079af1))
 
 ## [1.0.3](https://github.com/maxgfr/gaussian-helper/compare/v1.0.2...v1.0.3) (2022-12-08)
 
