@@ -1,3 +1,4 @@
+import { getScale } from './scale';
 import { validateNumberArray } from './validation';
 
 /**
@@ -19,6 +20,7 @@ import { validateNumberArray } from './validation';
  */
 export function getMean(array: Array<number>): number {
   validateNumberArray(array, 'mean');
-  const sum = array.reduce((accumulator, value) => accumulator + value, 0);
-  return sum / array.length;
+  const scale = getScale(array);
+  const sum = array.reduce((accumulator, value) => accumulator + value / scale, 0);
+  return (sum / array.length) * scale;
 }

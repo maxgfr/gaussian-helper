@@ -1,4 +1,5 @@
 import { getMean } from './mean';
+import { getScale } from './scale';
 import { validateNumberArray } from './validation';
 
 /**
@@ -61,9 +62,17 @@ export const getStandardDeviation = (
     );
   }
 
-  const mean = getMean(values);
-  const squaredDifferences = values.map((value) => Math.pow(value - mean, 2));
+  // The mean of identical values can be off by a rounding error, which would
+  // turn a zero deviation into a tiny non-zero one
+  if (values.every((value) => value === values[0])) {
+    return 0;
+  }
+
+  const scale = getScale(values);
+  const scaled = values.map((value) => value / scale);
+  const mean = getMean(scaled);
+  const squaredDifferences = scaled.map((value) => Math.pow(value - mean, 2));
   const divisor = sample ? values.length - 1 : values.length;
   const variance = squaredDifferences.reduce((sum, val) => sum + val, 0) / divisor;
-  return Math.sqrt(variance);
+  return Math.sqrt(variance) * scale;
 };

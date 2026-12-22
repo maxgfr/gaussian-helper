@@ -28,6 +28,12 @@ export function getMedian(values: Array<number>): number {
   if (sorted.length % 2) {
     return sorted[half];
   }
-  // Use (a + b) / 2 = a + (b - a) / 2 to prevent overflow with very large numbers
-  return sorted[half - 1] + (sorted[half] - sorted[half - 1]) / 2;
+  const low = sorted[half - 1];
+  const high = sorted[half];
+  // Opposite signs: low + high cannot overflow, but high - low can
+  if (low < 0 && high > 0) {
+    return (low + high) / 2;
+  }
+  // Same sign: high - low cannot overflow, but low + high can
+  return low + (high - low) / 2;
 }

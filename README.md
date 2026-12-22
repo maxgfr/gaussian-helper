@@ -122,7 +122,7 @@ getStandardDeviation([1, 100, 1000]); // ~449.42
 - ✅ **Overflow protection** - Safe handling of very large numbers
 - ✅ **Full TypeScript support** - Complete type definitions and JSDoc
 - ✅ **Zero dependencies** - Lightweight and secure
-- ✅ **100% test coverage** - 37 comprehensive tests
+- ✅ **100% test coverage**
 - ✅ **Population & Sample modes** - Flexible standard deviation calculation
 
 ## Error Handling

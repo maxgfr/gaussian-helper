@@ -46,6 +46,17 @@ describe('getStandardDeviation', () => {
     expect(() => getStandardDeviation([1, Infinity, 3])).toThrow(TypeError);
   });
 
+  it('should return exactly 0 for identical decimal values', () => {
+    expect(getStandardDeviation([0.1, 0.1, 0.1])).toBe(0);
+    expect(getStandardDeviation([0.1, 0.1, 0.1], { sample: true })).toBe(0);
+  });
+
+  it('should not overflow or underflow with extreme values', () => {
+    expect(getStandardDeviation([1e200, -1e200])).toBe(1e200);
+    expect(getStandardDeviation([1e-200, -1e-200])).toBe(1e-200);
+    expect(getStandardDeviation([Number.MAX_VALUE, -Number.MAX_VALUE])).toBe(Number.MAX_VALUE);
+  });
+
   describe('Population vs Sample standard deviation', () => {
     it('should calculate population std by default (divides by n)', () => {
       const result = getStandardDeviation([1, 2, 3, 4, 5]);

@@ -52,4 +52,9 @@ describe('getMedian', () => {
     expect(result).toBe(largeNum);
     expect(Number.isFinite(result)).toBe(true);
   });
+
+  it('should handle large middle values of opposite signs', () => {
+    expect(getMedian([-Number.MAX_VALUE, Number.MAX_VALUE])).toBe(0);
+    expect(getMedian([-1, 1 + Number.EPSILON])).toBe(Number.EPSILON / 2);
+  });
 });

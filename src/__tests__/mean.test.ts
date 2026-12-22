@@ -43,4 +43,18 @@ describe('getMean', () => {
   it('should throw TypeError for array containing -Infinity', () => {
     expect(() => getMean([1, -Infinity, 3])).toThrow(TypeError);
   });
+
+  it('should calculate mean of zeros', () => {
+    expect(getMean([0, 0, 0])).toBe(0);
+  });
+
+  it('should not overflow or underflow with extreme values', () => {
+    expect(getMean([Number.MAX_VALUE, Number.MAX_VALUE])).toBe(Number.MAX_VALUE);
+    expect(getMean([1e308, 1e308, 1e308])).toBe(1e308);
+    expect(getMean([Number.MIN_VALUE, Number.MIN_VALUE])).toBe(Number.MIN_VALUE);
+  });
+
+  it('should throw TypeError for sparse arrays', () => {
+    expect(() => getMean(new Array(3))).toThrow(TypeError);
+  });
 });

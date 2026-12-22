@@ -10,7 +10,10 @@ export function validateNumberArray(array: Array<number>, functionName: string):
     throw new Error(`Cannot calculate ${functionName} of an empty array`);
   }
 
-  if (!array.every((value) => Number.isFinite(value))) {
-    throw new TypeError(`Array contains non-finite numbers (NaN or Infinity)`);
+  // for...of also visits the holes of a sparse array, which every() skips
+  for (const value of array) {
+    if (!Number.isFinite(value)) {
+      throw new TypeError(`Array contains non-finite numbers (NaN or Infinity)`);
+    }
   }
 }
