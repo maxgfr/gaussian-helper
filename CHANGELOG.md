@@ -14,7 +14,8 @@
 
 ### BREAKING CHANGES
 
-* was not released at all.
+* A percentile, a probability or a standard deviation that is not a number is refused: `null` was read as 0 and numeric strings were converted.
+* The last digits of a mean, a variance or a standard deviation can change: sums are now exact.
 
 # [1.2.0](https://github.com/maxgfr/gaussian-helper/compare/v1.1.2...v1.2.0) (2026-12-22)
 
