@@ -68,6 +68,23 @@ describe('getStandardDeviation', () => {
     );
   });
 
+  it('should handle large values around a small mean', () => {
+    // Exact values, computed with Python: fractions.Fraction for the variance,
+    // decimal.Decimal(variance).sqrt() with 50 digits for the deviation
+    const relativeError = (actual: number, expected: number) =>
+      Math.abs(actual / expected - 1);
+    const values = [1e16, 1, -1e16, 1, 3];
+    expect(relativeError(getStandardDeviation(values), 6324555320336759)).toBeLessThan(5e-16);
+    const large = [1e308, 1e-20, -1e308].map((value) => value * 1.5);
+    expect(relativeError(getStandardDeviation(large), 1.224744871391589e308)).toBeLessThan(5e-16);
+  });
+
+  it('should not accumulate rounding errors over many values', () => {
+    // 0.1 and 0.3 are 0.2 apart, so the exact deviation is half their distance
+    const values = Array.from({ length: 100000 }, (_, i) => (i % 2 ? 0.1 : 0.3));
+    expect(Math.abs(getStandardDeviation(values) / 0.1 - 1)).toBeLessThan(5e-16);
+  });
+
   describe('Population vs Sample standard deviation', () => {
     it('should calculate population std by default (divides by n)', () => {
       const result = getStandardDeviation([1, 2, 3, 4, 5]);

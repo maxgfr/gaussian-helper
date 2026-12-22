@@ -1,5 +1,7 @@
 import { getMean } from '../mean';
 
+const { MAX_VALUE, MIN_VALUE } = Number;
+
 describe('getMean', () => {
   it('should calculate mean of positive numbers', () => {
     expect(getMean([10, 2, 3, 4, 5])).toBe(4.8);
@@ -57,4 +59,31 @@ describe('getMean', () => {
   it('should throw TypeError for sparse arrays', () => {
     expect(() => getMean(new Array(3))).toThrow(TypeError);
   });
+
+  // Exact means, computed with Python rationals:
+  //   from fractions import Fraction
+  //   float(sum(map(Fraction, values)) / len(values))
+  it.each([
+    [[1e308, -1e308, 1e-20], 3.3333333333333333e-21],
+    [[1e-20, 1e308, -1e308], 3.3333333333333333e-21],
+    [[1e308, 1e308, -1e308, -1e308, 1e-20], 2e-21],
+    [[-1e308, -1e308, 1e308, 1e308, 1e-20], 2e-21],
+    [[-MAX_VALUE, -MAX_VALUE, MAX_VALUE, 1e-300], -4.4942328371557893e307],
+    [[MAX_VALUE, MAX_VALUE, MAX_VALUE, -1e292], 1.3482698511467367e308],
+    [[MAX_VALUE, MAX_VALUE, -MAX_VALUE, -MAX_VALUE, 8 * MIN_VALUE], 2 * MIN_VALUE],
+    [[1e300, MIN_VALUE, -1e300, MIN_VALUE, MIN_VALUE, MIN_VALUE], MIN_VALUE],
+    [[MIN_VALUE, 2 * MIN_VALUE, 4 * MIN_VALUE], 2 * MIN_VALUE],
+    [[1e16, 1, -1e16, 1], 0.5],
+  ])('should not lose small values in %j', (values, expected) => {
+    expect(getMean(values)).toBe(expected);
+  });
+
+  it.each([1766361600123, 0.1, -1 / 3, 1e-310, 1e308, MAX_VALUE, -MAX_VALUE])(
+    'should return %d for any number of identical values',
+    (value) => {
+      [2, 3, 10, 49, 100000].forEach((length) => {
+        expect(getMean(new Array(length).fill(value))).toBe(value);
+      });
+    },
+  );
 });

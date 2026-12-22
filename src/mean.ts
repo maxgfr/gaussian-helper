@@ -1,10 +1,12 @@
-import { getScale } from './scale';
+import { divideSum } from './sum';
 import { validateNumberArray } from './validation';
 
 /**
  * Calculates the arithmetic mean (average) of an array of numbers.
  *
  * The mean is calculated as the sum of all values divided by the count of values.
+ * The sum is exact until it is rounded at the end: small values are not lost next
+ * to large ones, and the mean of identical values is exactly that value.
  *
  * @param array - Array of numbers to calculate the mean for
  * @returns The arithmetic mean of the array
@@ -20,7 +22,16 @@ import { validateNumberArray } from './validation';
  */
 export function getMean(array: Array<number>): number {
   validateNumberArray(array, 'mean');
-  const scale = getScale(array);
-  const sum = array.reduce((accumulator, value) => accumulator + value / scale, 0);
-  return (sum / array.length) * scale;
+  const mean = divideSum(array, array.length);
+  let min = array[0];
+  let max = array[0];
+  for (const value of array) {
+    min = value < min ? value : min;
+    max = value > max ? value : max;
+  }
+  // The last rounding can leave the mean just outside the values
+  if (mean < min) {
+    return min;
+  }
+  return mean > max ? max : mean;
 }

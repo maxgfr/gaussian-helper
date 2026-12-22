@@ -1,5 +1,6 @@
 import { getMean } from './mean';
 import { getScale } from './scale';
+import { divideSum } from './sum';
 import { validateNumberArray } from './validation';
 
 /**
@@ -35,7 +36,7 @@ export function getScaledMoments(
   const residual = getMean(rounded);
   const deviations = rounded.map((deviation) => deviation - residual);
 
-  const squares = deviations.reduce((sum, value) => sum + value * value, 0);
+  const squares = deviations.map((deviation) => deviation * deviation);
   const divisor = sample ? values.length - 1 : values.length;
-  return { scale, deviations, variance: squares / divisor };
+  return { scale, deviations, variance: divideSum(squares, divisor) };
 }
