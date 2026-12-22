@@ -59,4 +59,14 @@ describe('getPercentile', () => {
       );
     });
   });
+
+  // JavaScript converts null to 0, true to 1 and '50' to 50
+  it.each([[null], [true], ['50'], [[50]], [undefined]])(
+    'should reject %j, which is not a number',
+    (percentile) => {
+      expect(() =>
+        getPercentile([10, 20], percentile as unknown as number),
+      ).toThrow(new TypeError('Percentile must be a number'));
+    },
+  );
 });

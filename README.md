@@ -27,7 +27,7 @@ const sampleStd = getStandardDeviation([1, 2, 3, 4, 5], { sample: true }); // 1.
 
 ### `getMean(array: number[]): number`
 
-Calculates the arithmetic mean (average) of an array of numbers.
+Calculates the arithmetic mean (average) of an array of numbers. The sum is exact until it is rounded at the end: small values are not lost next to large ones, and the mean of identical values is exactly that value.
 
 **Parameters:**
 - `array` - Array of numbers
@@ -146,7 +146,7 @@ getZScores([2, 4, 4, 4, 5, 5, 7, 9]); // [-1.5, -0.5, -0.5, -0.5, 0, 0, 1, 2]
 
 Calculates a percentile, from 0 (minimum) to 100 (maximum), with **linear interpolation between the closest ranks**: the position in the n sorted values is `percentile / 100 * (n - 1)`, counted from 0. It is the default method of NumPy, R (type 7) and Excel (`PERCENTILE.INC`). Percentile 50 is the median.
 
-**Throws:** `Error` if the array is empty, `TypeError` if it contains NaN or Infinity, `RangeError` if the percentile is not between 0 and 100
+**Throws:** `Error` if the array is empty, `TypeError` if it contains NaN or Infinity or if the percentile is not a number, `RangeError` if the percentile is not between 0 and 100
 
 ```typescript
 getPercentile([15, 20, 35, 40, 50], 25); // 20
@@ -161,7 +161,7 @@ getPercentile([15, 20, 35, 40, 50], 90); // 46
 - `getNormalCdf(x, mean = 0, standardDeviation = 1)` - Probability of a value lower than or equal to `x`
 - `getNormalQuantile(probability, mean = 0, standardDeviation = 1)` - Inverse of the CDF: the value that is not exceeded with this probability (`-Infinity` for 0, `Infinity` for 1)
 
-**Throws:** `TypeError` if `x` is NaN or the mean is not finite, `RangeError` if the standard deviation is not positive and finite or the probability is not between 0 and 1
+**Throws:** `TypeError` if `x` or the probability is not a number, if `x` is NaN or if the mean is not finite, `RangeError` if the standard deviation is not positive and finite or the probability is not between 0 and 1
 
 ```typescript
 import { getNormalPdf, getNormalCdf, getNormalQuantile } from 'gaussian-helper';
@@ -172,7 +172,7 @@ getNormalCdf(130, 100, 15).toFixed(4); // '0.9772': 97.72% of people score 130 o
 getNormalQuantile(0.9, 100, 15).toFixed(1); // '119.2': 90% of people score less
 ```
 
-**Accuracy** (standard distribution, checked against 50-digit values): the relative error is below 1e-15 for the PDF and the quantile, and 1e-14 for the CDF, including the lower tail down to about 1e-300. `1 - getNormalCdf(x)` loses this precision when it is close to 0: use the symmetry of the distribution instead, `getNormalCdf(2 * mean - x, mean, standardDeviation)`.
+**Accuracy** (standard distribution, checked against 50-digit values): the relative error is below 1e-15 for the PDF and the quantile, and 1e-14 for the CDF, including the lower tail down to about 1e-300. `1 - getNormalCdf(x)` loses this precision when it is close to 0: use the symmetry of the distribution instead, `getNormalCdf(-x, -mean, standardDeviation)`.
 
 ## Features
 

@@ -22,9 +22,7 @@ export function getNormalPdf(
   mean = 0,
   standardDeviation = 1,
 ): number {
-  return (
-    getDensity(standardize(x, mean, standardDeviation)) / standardDeviation
-  );
+  return getDensity(standardize(x, mean, standardDeviation), standardDeviation);
 }
 
 /**
@@ -33,8 +31,8 @@ export function getNormalPdf(
  *
  * The relative error is below 1e-14, lower tail included, for a result above
  * 1e-307. For the upper tail, the probability of a value above `x`, prefer
- * `getNormalCdf(2 * mean - x, mean, standardDeviation)` to `1 - getNormalCdf(x)`,
- * which loses its precision when it is close to 0.
+ * `getNormalCdf(-x, -mean, standardDeviation)` to `1 - getNormalCdf(x)`, which
+ * loses its precision when it is close to 0.
  *
  * @param x - Upper bound of the values
  * @param mean - Mean of the distribution (default: 0)
@@ -90,7 +88,7 @@ export function getNormalCdf(
  * @param mean - Mean of the distribution (default: 0)
  * @param standardDeviation - Standard deviation of the distribution (default: 1)
  * @returns The value at this probability
- * @throws {TypeError} If the mean is not finite
+ * @throws {TypeError} If the probability is not a number or the mean is not finite
  * @throws {RangeError} If the probability is not between 0 and 1
  * @throws {RangeError} If the standard deviation is not a positive finite number
  *
@@ -106,17 +104,25 @@ export function getNormalQuantile(
   standardDeviation = 1,
 ): number {
   validateDistribution(mean, standardDeviation);
+  if (typeof probability !== 'number') {
+    throw new TypeError('Probability must be a number');
+  }
   if (!(probability >= 0 && probability <= 1)) {
     throw new RangeError('Probability must be between 0 and 1');
   }
-  return mean + standardDeviation * getStandardQuantile(probability);
+  const z = getStandardQuantile(probability);
+  const quantile = mean + standardDeviation * z;
+  // Halving everything keeps a distance beyond the range of a double finite
+  return Number.isFinite(quantile)
+    ? quantile
+    : (mean / 2 + (standardDeviation / 2) * z) * 2;
 }
 
 function validateDistribution(mean: number, standardDeviation: number): void {
   if (!Number.isFinite(mean)) {
     throw new TypeError('Mean must be a finite number');
   }
-  if (!(standardDeviation > 0 && standardDeviation < Infinity)) {
+  if (!(Number.isFinite(standardDeviation) && standardDeviation > 0)) {
     throw new RangeError('Standard deviation must be a positive finite number');
   }
 }
@@ -137,19 +143,27 @@ function standardize(
     : (x / 2 - mean / 2) / (standardDeviation / 2);
 }
 
-// Density of the standard normal distribution
-function getDensity(z: number): number {
-  // Also avoids Infinity - Infinity below: the density is 0 from |z| = 39
-  if (Math.abs(z) > 40) {
+// Density at a distance of z standard deviations from the mean
+function getDensity(z: number, standardDeviation = 1): number {
+  // Also avoids Infinity - Infinity below: from |z| = 55, the density is 0 even
+  // with the smallest standard deviation
+  if (Math.abs(z) > 55) {
     return 0;
   }
   // exp() amplifies the rounding of a large z * z: split it into a part that is
   // exact, the square of a multiple of 1/16, and a small one
   const rounded = Math.round(z * 16) / 16;
+  const exponent = (rounded * rounded) / 2;
+  // exp() underflows from -708, which a small standard deviation can compensate:
+  // apply what is beyond 700 last. It is 0, and has no effect, up to |z| = 37
+  const head = Math.min(exponent, 700);
+  const remainder = Math.exp((head - exponent) / 2);
   return (
-    (Math.exp((-rounded * rounded) / 2) *
-      Math.exp((-(z - rounded) * (z + rounded)) / 2)) /
-    Math.sqrt(2 * Math.PI)
+    ((Math.exp(-head) * Math.exp((-(z - rounded) * (z + rounded)) / 2)) /
+      Math.sqrt(2 * Math.PI) /
+      standardDeviation) *
+    remainder *
+    remainder
   );
 }
 

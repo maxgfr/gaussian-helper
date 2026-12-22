@@ -16,6 +16,7 @@ import { validateNumberArray } from './validation';
  * @throws {Error} If the array is empty
  * @throws {RangeError} If the percentile is not between 0 and 100
  * @throws {TypeError} If the array contains non-finite numbers (NaN or Infinity)
+ * @throws {TypeError} If the percentile is not a number
  *
  * @example
  * ```typescript
@@ -28,6 +29,9 @@ export function getPercentile(
   percentile: number,
 ): number {
   validateNumberArray(values, 'percentile');
+  if (typeof percentile !== 'number') {
+    throw new TypeError('Percentile must be a number');
+  }
   if (!(percentile >= 0 && percentile <= 100)) {
     throw new RangeError('Percentile must be between 0 and 100');
   }
