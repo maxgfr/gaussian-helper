@@ -115,6 +115,31 @@ getStandardDeviation([5, 5, 5, 5]); // 0
 getStandardDeviation([1, 100, 1000]); // ~449.42
 ```
 
+---
+
+### `getVariance(values: number[], options?: StandardDeviationOptions): number`
+
+Calculates the variance, the square of the standard deviation. Takes the same options as `getStandardDeviation`: **population** variance by default (divides by n), **sample** variance with `{ sample: true }` (divides by n-1).
+
+**Throws:** the same errors as `getStandardDeviation`
+
+```typescript
+getVariance([1, 2, 3, 4, 5]); // 2
+getVariance([1, 2, 3, 4, 5], { sample: true }); // 2.5
+```
+
+---
+
+### `getZScores(values: number[], options?: StandardDeviationOptions): number[]`
+
+Calculates the z-score of every value: its distance to the mean, in standard deviations. Uses the **population** standard deviation by default, or the **sample** one with `{ sample: true }`.
+
+**Throws:** the same errors as `getStandardDeviation`, and an `Error` if all values are identical
+
+```typescript
+getZScores([2, 4, 4, 4, 5, 5, 7, 9]); // [-1.5, -0.5, -0.5, -0.5, 0, 0, 1, 2]
+```
+
 ## Features
 
 - ✅ **Immutable operations** - Never modifies input arrays
