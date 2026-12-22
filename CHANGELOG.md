@@ -1,3 +1,10 @@
+## [1.1.2](https://github.com/[secure]/[secure]-helper/compare/v1.1.1...v1.1.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* handle extreme, identical and missing values as documented ([c500970](https://github.com/[secure]/[secure]-helper/commit/c500970441c1cc543214c43602292fffe9079af1))
+
 ## [1.0.3](https://github.com/maxgfr/gaussian-helper/compare/v1.0.2...v1.0.3) (2022-12-08)
 
 
