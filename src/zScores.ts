@@ -28,7 +28,7 @@ export function getZScores(
   options: StandardDeviationOptions = {},
 ): number[] {
   const { sample = false } = options;
-  const { deviations, variance } = getScaledMoments(values, sample, 'z-scores');
+  const { deviations, variance } = getScaledMoments(values, sample, 'z-score');
   if (variance === 0) {
     throw new Error(
       'Cannot calculate z-scores of identical values (the standard deviation is 0)',

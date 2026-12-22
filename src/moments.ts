@@ -15,7 +15,7 @@ export function getScaledMoments(
 
   if (sample && values.length < 2) {
     throw new Error(
-      `Cannot calculate sample ${functionName} with fewer than 2 values (cannot divide by n-1 when n=1)`,
+      `Sample ${functionName} requires at least 2 values (cannot divide by n-1 when n=1)`,
     );
   }
 

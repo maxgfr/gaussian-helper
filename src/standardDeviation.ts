@@ -1,6 +1,4 @@
-import { getMean } from './mean';
-import { getScale } from './scale';
-import { validateNumberArray } from './validation';
+import { getScaledMoments } from './moments';
 
 /**
  * Options for standard deviation calculation
@@ -51,28 +49,7 @@ export const getStandardDeviation = (
   values: Array<number>,
   options: StandardDeviationOptions = {}
 ): number => {
-  validateNumberArray(values, 'standard deviation');
-
   const { sample = false } = options;
-
-  // Sample standard deviation requires at least 2 values
-  if (sample && values.length < 2) {
-    throw new Error(
-      'Sample standard deviation requires at least 2 values (cannot divide by n-1 when n=1)'
-    );
-  }
-
-  // The mean of identical values can be off by a rounding error, which would
-  // turn a zero deviation into a tiny non-zero one
-  if (values.every((value) => value === values[0])) {
-    return 0;
-  }
-
-  const scale = getScale(values);
-  const scaled = values.map((value) => value / scale);
-  const mean = getMean(scaled);
-  const squaredDifferences = scaled.map((value) => Math.pow(value - mean, 2));
-  const divisor = sample ? values.length - 1 : values.length;
-  const variance = squaredDifferences.reduce((sum, val) => sum + val, 0) / divisor;
+  const { variance, scale } = getScaledMoments(values, sample, 'standard deviation');
   return Math.sqrt(variance) * scale;
 };

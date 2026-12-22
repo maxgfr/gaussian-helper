@@ -41,7 +41,7 @@ describe('getVariance', () => {
     );
     expect(() => getVariance([1, NaN])).toThrow(TypeError);
     expect(() => getVariance([1], { sample: true })).toThrow(
-      'Cannot calculate sample variance with fewer than 2 values',
+      'Sample variance requires at least 2 values',
     );
   });
 });

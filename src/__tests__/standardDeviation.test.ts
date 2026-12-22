@@ -57,6 +57,17 @@ describe('getStandardDeviation', () => {
     expect(getStandardDeviation([Number.MAX_VALUE, -Number.MAX_VALUE])).toBe(Number.MAX_VALUE);
   });
 
+  it('should stay accurate for values much larger than their spread', () => {
+    // The subtraction is exact, so both arrays have the same deviation
+    const timestamps = Array.from({ length: 1000 }, (_, i) => 1766361600000 + i / 1000);
+    const offsets = timestamps.map((timestamp) => timestamp - 1766361600000);
+    expect(getStandardDeviation(timestamps)).toBeCloseTo(getStandardDeviation(offsets), 12);
+    expect(getStandardDeviation(timestamps, { sample: true })).toBeCloseTo(
+      getStandardDeviation(offsets, { sample: true }),
+      12
+    );
+  });
+
   describe('Population vs Sample standard deviation', () => {
     it('should calculate population std by default (divides by n)', () => {
       const result = getStandardDeviation([1, 2, 3, 4, 5]);

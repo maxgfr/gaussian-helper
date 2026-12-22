@@ -39,11 +39,11 @@ describe('getZScores', () => {
 
   it('should reject invalid inputs', () => {
     expect(() => getZScores([])).toThrow(
-      'Cannot calculate z-scores of an empty array',
+      'Cannot calculate z-score of an empty array',
     );
     expect(() => getZScores([1, Infinity])).toThrow(TypeError);
     expect(() => getZScores([1], { sample: true })).toThrow(
-      'Cannot calculate sample z-scores with fewer than 2 values',
+      'Sample z-score requires at least 2 values',
     );
   });
 });
